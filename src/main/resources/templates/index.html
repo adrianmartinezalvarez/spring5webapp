@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'self'" />
+  <title>The reading room</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <span class="eyebrow">The reading room</span>
+      <h1>Find your next classic.</h1>
+    </header>
+    <p>Six novels from the nineteenth century. Search any part of a title or author’s name.</p>
+    <form action="/" method="get">
+      <label for="query">Title or author</label>
+      <input id="query" name="q" type="search" maxlength="80" th:value="${query}" placeholder="Try Austen" />
+      <button type="submit">Search</button>
+      <a href="/">Show all</a>
+    </form>
+    <p role="alert" th:if="${error}" th:text="${error}"></p>
+    <section th:unless="${error}" aria-label="Search results">
+      <p th:if="${books.isEmpty()}">No matches. Try a shorter title or select Show all.</p>
+      <p th:unless="${books.isEmpty()}" th:text="|Matches · ${books.size()}|"></p>
+      <div class="shelf">
+        <article th:each="book : ${books}">
+          <span th:text="${book.year()}"></span>
+          <h2 th:text="${book.title()}"></h2>
+          <p th:text="${book.author()}"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
